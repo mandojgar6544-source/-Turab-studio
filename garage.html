@@ -196,9 +196,6 @@
       <span class="hero-dots" id="hero-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
     </div>
 
-    <h1 id="hook-headline">9 Secrets <span class="gold">Detroit Never Advertised</span></h1>
-    <p class="sub" id="hook-sub">The classic car stories most owners never knew.</p>
-
     <ul class="chips" aria-label="Eras covered">
       <li><b>1950s</b> Chrome &amp; Fins</li>
       <li><b>1960s</b> Muscle Wars</li>
@@ -207,43 +204,13 @@
 
     <div class="cta-wrap">
       <!-- Adsterra Smartlink: yehi ek button hai, isi ke peeche link laga hai. -->
-      <a class="cta" href="https://auctionr.org/4/7ab8ce72e35e589a0d25de2588728d80" target="_blank" rel="noopener sponsored"><span id="hook-btn">Click Here to Continue</span> <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="cta" href="https://auctionr.org/4/7ab8ce72e35e589a0d25de2588728d80" target="_blank" rel="noopener sponsored"><span>Click Here to Read More</span> <span class="arrow" aria-hidden="true">→</span></a>
       <p class="disclosure">Sponsored offers may open after you tap.</p>
     </div>
 
     <footer>Independent fan page — not affiliated with any car manufacturer.</footer>
   </main>
-  <!-- Rotating hooks: har visit par 10 me se ek headline khud badal jata hai.
-       Kisi khaas post ke liye link ke akhir me ?h=1 se ?h=10 tak number lagao,
-       maslan garage.html?h=3 — har reel par alag number, har baar naya content. -->
   <script>
-  (function () {
-    var hooks = [
-      { a: "9 Secrets", b: "Detroit Never Advertised", sub: "The classic car stories most owners never knew.", btn: "Click Here to Continue" },
-      { a: "Detroit Built These Cars", b: "Differently", sub: "Strange engineering hiding under famous hoods.", btn: "See the Stories" },
-      { a: "Most Owners", b: "Never Knew This", sub: "Hidden details in the cars everyone thinks they know.", btn: "Open the Garage" },
-      { a: "The Strange Engineering", b: "Behind Classic Cars", sub: "Ideas so wild, some lasted only one year.", btn: "Click Here to Continue" },
-      { a: "Which Era Built", b: "The Craziest Cars?", sub: "1950s, 1960s or 1970s - pick your side.", btn: "Choose Your Era" },
-      { a: "These Vintage Cars Were", b: "Ahead of Their Time", sub: "Features that arrived decades too early.", btn: "See Why" },
-      { a: "The Design Tricks", b: "Classic Cars Used", sub: "Fins, wings and badges with secret reasons.", btn: "Reveal the Tricks" },
-      { a: "Why Classic Cars", b: "Still Turn Heads", sub: "The golden age of American steel.", btn: "Continue Reading" },
-      { a: "Hidden Details in", b: "Famous Classic Cars", sub: "Look closer - the clues were always there.", btn: "Look Closer" },
-      { a: "The Golden Age", b: "of American Cars", sub: "Stories from the years Detroit ruled the road.", btn: "Enter the Garage" }
-    ];
-    var h = parseInt(new URLSearchParams(window.location.search).get("h"), 10);
-    var idx = (h >= 1 && h <= hooks.length) ? h - 1 : Math.floor(Math.random() * hooks.length);
-    var hook = hooks[idx];
-    var headline = document.getElementById("hook-headline");
-    headline.textContent = "";
-    headline.appendChild(document.createTextNode(hook.a + " "));
-    var gold = document.createElement("span");
-    gold.className = "gold";
-    gold.textContent = hook.b;
-    headline.appendChild(gold);
-    document.getElementById("hook-sub").textContent = hook.sub;
-    document.getElementById("hook-btn").textContent = hook.btn;
-    document.body.setAttribute("data-hook", String(idx + 1));
-  })();
 
   /* Car slideshow: har visit par random tasveer se shuru, phir har 3 second me
      agli tasveer crossfade ho kar aati hai aur halki si zoom/pan hoti hai,
