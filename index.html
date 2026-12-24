@@ -1,134 +1,152 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Coroniel Zone — Official Photo Gallery</title>
-<meta name="description" content="Coroniel Zone official photo gallery. Tap any photo to view it in full size.">
+<meta name="description" content="Coroniel Zone official photo gallery. Tap VIEW on any photo to see it in full size.">
 <meta property="og:title" content="Coroniel Zone — Photo Gallery">
-<meta property="og:description" content="Tap a photo to view it in full size.">
+<meta property="og:description" content="Tap to open the full photo gallery.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
-
 <!-- ============================================================
-     ADSTERRA POPUNDER AD
-     Paste your Popunder code below this line (from Adsterra dashboard).
+     ADSTERRA POPUNDER AD : paste your Popunder code below this line
      ============================================================ -->
 
 <!-- ===== end popunder ===== -->
-
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0d0d12;color:#fff;font-family:'Segoe UI',Arial,sans-serif}
-header{background:linear-gradient(135deg,#1a1033,#3b0f4f 55%,#7a1030);padding:34px 16px 26px;text-align:center}
-header h1{margin:0;font-size:34px;letter-spacing:1px}header h1 span{color:#ffd94d}
-header p{color:#ddd;margin:8px 0 0}
-.adslot{max-width:728px;margin:16px auto;padding:10px;text-align:center;color:#777;
-border:1px dashed #444;border-radius:10px;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+#home{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(rgba(10,5,25,.5),rgba(10,5,25,.9)),url('cover.jpg') center/cover}
+#home h1{font-size:44px;margin:0}#home h1 span{color:#ffd94d}#home p{font-size:18px;color:#eee}
+.btn{display:inline-block;background:linear-gradient(#ffd94d,#f5a623);color:#111;font-weight:bold;padding:17px 42px;border-radius:40px;text-decoration:none;font-size:20px;margin:16px 0 4px;cursor:pointer;border:0;box-shadow:0 4px 18px rgba(245,166,35,.45)}
+#gallery{display:none}
+header{background:linear-gradient(135deg,#1a1033,#3b0f4f 55%,#7a1030);padding:28px 16px 20px;text-align:center}
+header h2{margin:0;font-size:30px}header h2 span{color:#ffd94d}header p{color:#ddd;margin:6px 0 0}
+.adslot{max-width:728px;margin:16px auto;padding:10px;text-align:center;color:#777;border:1px dashed #444;border-radius:10px;font-size:12px;letter-spacing:2px;text-transform:uppercase;grid-column:1/-1}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;padding:14px;max-width:1200px;margin:auto}
-figure{margin:0;cursor:pointer;position:relative;overflow:hidden;border-radius:12px}
-figure img{width:100%;height:250px;object-fit:cover;display:block;transition:transform .35s}
-figure:hover img{transform:scale(1.07)}
-figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;font-size:13px;
-background:linear-gradient(transparent,rgba(0,0,0,.85))}
+figure{margin:0;position:relative;overflow:hidden;border-radius:12px;background:#17171f;padding-bottom:8px}
+figure img{width:100%;height:240px;object-fit:cover;display:block;cursor:pointer}
+figcaption{padding:8px 10px 4px;font-size:13px;color:#ccc}
+.viewbtn{display:block;margin:4px auto 2px;background:linear-gradient(#ffd94d,#f5a623);color:#111;border:0;font-weight:bold;padding:8px 30px;border-radius:30px;cursor:pointer;font-size:14px;letter-spacing:1px}
 footer{text-align:center;color:#888;padding:22px;font-size:13px}
 #viewer{display:none;position:fixed;inset:0;background:rgba(0,0,0,.97);z-index:9;padding:16px;text-align:center;overflow:auto}
-#viewer img{max-width:100%;max-height:62vh;object-fit:contain;border-radius:12px}
-.btn{display:inline-block;background:linear-gradient(#ffd94d,#f5a623);color:#111;font-weight:bold;
-padding:16px 36px;border-radius:40px;text-decoration:none;font-size:19px;margin:16px 0 4px;
-box-shadow:0 4px 18px rgba(245,166,35,.45)}
-.small{font-size:12px;color:#999}
-.close{position:absolute;top:10px;right:18px;font-size:36px;cursor:pointer;color:#fff}
-.nav{background:#222;color:#fff;border:1px solid #444;border-radius:30px;padding:10px 22px;
-font-size:16px;cursor:pointer;margin:10px 4px}
-#count{color:#bbb;margin-top:8px}
+#viewer img{max-width:100%;max-height:58vh;object-fit:contain;border-radius:12px}
+.small{font-size:12px;color:#999}.close{position:absolute;top:10px;right:18px;font-size:36px;cursor:pointer}
+.nav{background:#222;color:#fff;border:1px solid #444;border-radius:30px;padding:10px 22px;font-size:16px;cursor:pointer;margin:10px 4px}
+#count{color:#bbb;margin:8px}
 </style></head><body>
-
-<header><h1>CORONIEL <span>ZONE</span></h1><p>Official Photo Gallery — tap any photo to view full size</p></header>
-
-<div class="adslot"><!-- ===== ADSTERRA BANNER AD #1 (top) : paste your banner code below this line ===== -->
-<span>Advertisement</span><!-- ===== end banner #1 ===== --></div>
-
-<div class="grid"><figure onclick="openPic(0)"><img loading="lazy" src="images/01.jpg" alt="Coroniel Zone photo 1"><figcaption>Photo 1</figcaption></figure>
-<figure onclick="openPic(1)"><img loading="lazy" src="images/02.jpg" alt="Coroniel Zone photo 2"><figcaption>Photo 2</figcaption></figure>
-<figure onclick="openPic(2)"><img loading="lazy" src="images/03.jpg" alt="Coroniel Zone photo 3"><figcaption>Photo 3</figcaption></figure>
-<figure onclick="openPic(3)"><img loading="lazy" src="images/04.jpg" alt="Coroniel Zone photo 4"><figcaption>Photo 4</figcaption></figure>
-<figure onclick="openPic(4)"><img loading="lazy" src="images/05.jpg" alt="Coroniel Zone photo 5"><figcaption>Photo 5</figcaption></figure>
-<figure onclick="openPic(5)"><img loading="lazy" src="images/06.jpg" alt="Coroniel Zone photo 6"><figcaption>Photo 6</figcaption></figure>
-<figure onclick="openPic(6)"><img loading="lazy" src="images/07.jpg" alt="Coroniel Zone photo 7"><figcaption>Photo 7</figcaption></figure>
-<figure onclick="openPic(7)"><img loading="lazy" src="images/08.jpg" alt="Coroniel Zone photo 8"><figcaption>Photo 8</figcaption></figure>
-<figure onclick="openPic(8)"><img loading="lazy" src="images/09.jpg" alt="Coroniel Zone photo 9"><figcaption>Photo 9</figcaption></figure>
-<figure onclick="openPic(9)"><img loading="lazy" src="images/10.jpg" alt="Coroniel Zone photo 10"><figcaption>Photo 10</figcaption></figure>
-<figure onclick="openPic(10)"><img loading="lazy" src="images/11.jpg" alt="Coroniel Zone photo 11"><figcaption>Photo 11</figcaption></figure>
-<figure onclick="openPic(11)"><img loading="lazy" src="images/12.jpg" alt="Coroniel Zone photo 12"><figcaption>Photo 12</figcaption></figure>
-<div class="adslot"><!-- ===== ADSTERRA BANNER AD #2 : paste your banner code below this line ===== -->
-        <span>Advertisement</span><!-- ===== end banner #2 ===== --></div>
-<figure onclick="openPic(12)"><img loading="lazy" src="images/13.jpg" alt="Coroniel Zone photo 13"><figcaption>Photo 13</figcaption></figure>
-<figure onclick="openPic(13)"><img loading="lazy" src="images/14.jpg" alt="Coroniel Zone photo 14"><figcaption>Photo 14</figcaption></figure>
-<figure onclick="openPic(14)"><img loading="lazy" src="images/15.jpg" alt="Coroniel Zone photo 15"><figcaption>Photo 15</figcaption></figure>
-<figure onclick="openPic(15)"><img loading="lazy" src="images/16.jpg" alt="Coroniel Zone photo 16"><figcaption>Photo 16</figcaption></figure>
-<figure onclick="openPic(16)"><img loading="lazy" src="images/17.jpg" alt="Coroniel Zone photo 17"><figcaption>Photo 17</figcaption></figure>
-<figure onclick="openPic(17)"><img loading="lazy" src="images/18.jpg" alt="Coroniel Zone photo 18"><figcaption>Photo 18</figcaption></figure>
-<figure onclick="openPic(18)"><img loading="lazy" src="images/19.jpg" alt="Coroniel Zone photo 19"><figcaption>Photo 19</figcaption></figure>
-<figure onclick="openPic(19)"><img loading="lazy" src="images/20.jpg" alt="Coroniel Zone photo 20"><figcaption>Photo 20</figcaption></figure>
-<figure onclick="openPic(20)"><img loading="lazy" src="images/21.jpg" alt="Coroniel Zone photo 21"><figcaption>Photo 21</figcaption></figure>
-<figure onclick="openPic(21)"><img loading="lazy" src="images/22.jpg" alt="Coroniel Zone photo 22"><figcaption>Photo 22</figcaption></figure>
-<figure onclick="openPic(22)"><img loading="lazy" src="images/23.jpg" alt="Coroniel Zone photo 23"><figcaption>Photo 23</figcaption></figure>
-<figure onclick="openPic(23)"><img loading="lazy" src="images/24.jpg" alt="Coroniel Zone photo 24"><figcaption>Photo 24</figcaption></figure>
-<figure onclick="openPic(24)"><img loading="lazy" src="images/25.jpg" alt="Coroniel Zone photo 25"><figcaption>Photo 25</figcaption></figure>
-<figure onclick="openPic(25)"><img loading="lazy" src="images/26.jpg" alt="Coroniel Zone photo 26"><figcaption>Photo 26</figcaption></figure>
-<figure onclick="openPic(26)"><img loading="lazy" src="images/27.jpg" alt="Coroniel Zone photo 27"><figcaption>Photo 27</figcaption></figure>
-<figure onclick="openPic(27)"><img loading="lazy" src="images/28.jpg" alt="Coroniel Zone photo 28"><figcaption>Photo 28</figcaption></figure>
-<figure onclick="openPic(28)"><img loading="lazy" src="images/29.jpg" alt="Coroniel Zone photo 29"><figcaption>Photo 29</figcaption></figure>
-<figure onclick="openPic(29)"><img loading="lazy" src="images/30.jpg" alt="Coroniel Zone photo 30"><figcaption>Photo 30</figcaption></figure>
-<figure onclick="openPic(30)"><img loading="lazy" src="images/31.jpg" alt="Coroniel Zone photo 31"><figcaption>Photo 31</figcaption></figure>
-<figure onclick="openPic(31)"><img loading="lazy" src="images/32.jpg" alt="Coroniel Zone photo 32"><figcaption>Photo 32</figcaption></figure>
-<figure onclick="openPic(32)"><img loading="lazy" src="images/33.jpg" alt="Coroniel Zone photo 33"><figcaption>Photo 33</figcaption></figure>
-<figure onclick="openPic(33)"><img loading="lazy" src="images/34.jpg" alt="Coroniel Zone photo 34"><figcaption>Photo 34</figcaption></figure>
-<figure onclick="openPic(34)"><img loading="lazy" src="images/35.jpg" alt="Coroniel Zone photo 35"><figcaption>Photo 35</figcaption></figure>
-<figure onclick="openPic(35)"><img loading="lazy" src="images/36.jpg" alt="Coroniel Zone photo 36"><figcaption>Photo 36</figcaption></figure>
-<figure onclick="openPic(36)"><img loading="lazy" src="images/37.jpg" alt="Coroniel Zone photo 37"><figcaption>Photo 37</figcaption></figure>
-<figure onclick="openPic(37)"><img loading="lazy" src="images/38.jpg" alt="Coroniel Zone photo 38"><figcaption>Photo 38</figcaption></figure>
-<figure onclick="openPic(38)"><img loading="lazy" src="images/39.jpg" alt="Coroniel Zone photo 39"><figcaption>Photo 39</figcaption></figure>
-<figure onclick="openPic(39)"><img loading="lazy" src="images/40.jpg" alt="Coroniel Zone photo 40"><figcaption>Photo 40</figcaption></figure>
-<figure onclick="openPic(40)"><img loading="lazy" src="images/41.jpg" alt="Coroniel Zone photo 41"><figcaption>Photo 41</figcaption></figure>
-<figure onclick="openPic(41)"><img loading="lazy" src="images/42.jpg" alt="Coroniel Zone photo 42"><figcaption>Photo 42</figcaption></figure>
-<figure onclick="openPic(42)"><img loading="lazy" src="images/43.jpg" alt="Coroniel Zone photo 43"><figcaption>Photo 43</figcaption></figure>
-<figure onclick="openPic(43)"><img loading="lazy" src="images/44.jpg" alt="Coroniel Zone photo 44"><figcaption>Photo 44</figcaption></figure>
-<figure onclick="openPic(44)"><img loading="lazy" src="images/45.jpg" alt="Coroniel Zone photo 45"><figcaption>Photo 45</figcaption></figure>
-<figure onclick="openPic(45)"><img loading="lazy" src="images/46.jpg" alt="Coroniel Zone photo 46"><figcaption>Photo 46</figcaption></figure>
-<figure onclick="openPic(46)"><img loading="lazy" src="images/47.jpg" alt="Coroniel Zone photo 47"><figcaption>Photo 47</figcaption></figure>
-<figure onclick="openPic(47)"><img loading="lazy" src="images/48.jpg" alt="Coroniel Zone photo 48"><figcaption>Photo 48</figcaption></figure>
-<figure onclick="openPic(48)"><img loading="lazy" src="images/49.jpg" alt="Coroniel Zone photo 49"><figcaption>Photo 49</figcaption></figure>
-<figure onclick="openPic(49)"><img loading="lazy" src="images/50.jpg" alt="Coroniel Zone photo 50"><figcaption>Photo 50</figcaption></figure>
-<figure onclick="openPic(50)"><img loading="lazy" src="images/51.jpg" alt="Coroniel Zone photo 51"><figcaption>Photo 51</figcaption></figure>
-<figure onclick="openPic(51)"><img loading="lazy" src="images/52.jpg" alt="Coroniel Zone photo 52"><figcaption>Photo 52</figcaption></figure>
-<figure onclick="openPic(52)"><img loading="lazy" src="images/53.jpg" alt="Coroniel Zone photo 53"><figcaption>Photo 53</figcaption></figure>
-<figure onclick="openPic(53)"><img loading="lazy" src="images/54.jpg" alt="Coroniel Zone photo 54"><figcaption>Photo 54</figcaption></figure>
-<figure onclick="openPic(54)"><img loading="lazy" src="images/55.jpg" alt="Coroniel Zone photo 55"><figcaption>Photo 55</figcaption></figure>
-<figure onclick="openPic(55)"><img loading="lazy" src="images/56.jpg" alt="Coroniel Zone photo 56"><figcaption>Photo 56</figcaption></figure>
-<figure onclick="openPic(56)"><img loading="lazy" src="images/57.jpg" alt="Coroniel Zone photo 57"><figcaption>Photo 57</figcaption></figure>
-<figure onclick="openPic(57)"><img loading="lazy" src="images/58.jpg" alt="Coroniel Zone photo 58"><figcaption>Photo 58</figcaption></figure>
-<figure onclick="openPic(58)"><img loading="lazy" src="images/59.jpg" alt="Coroniel Zone photo 59"><figcaption>Photo 59</figcaption></figure>
-<figure onclick="openPic(59)"><img loading="lazy" src="images/60.jpg" alt="Coroniel Zone photo 60"><figcaption>Photo 60</figcaption></figure></div>
-
-<div class="adslot"><!-- ===== ADSTERRA NATIVE / SOCIAL BAR AD : paste your code below this line ===== -->
-<span>Advertisement</span><!-- ===== end native/social bar ===== --></div>
-
-<footer>Coroniel Zone &copy; 2026 &middot; All photos on this page belong to this page owner.</footer>
-
+<section id="home"><h1>CORONIEL <span>ZONE</span></h1>
+<p>Official Photo Gallery<br>90 photos inside</p>
+<button class="btn" onclick="enterGallery()">CLICK TO SEE MORE</button>
+<div class="small">Tap to open the gallery</div></section>
+<section id="gallery">
+<header><h2>CORONIEL <span>ZONE</span></h2><p>Tap VIEW on any photo to see full size</p></header>
+<div class="adslot"><!-- ===== ADSTERRA BANNER AD #1 (top) : paste your banner code below this line ===== --><span>Advertisement</span><!-- ===== end banner #1 ===== --></div>
+<div class="grid"><figure><img loading="lazy" src="images/001.jpg" alt="Coroniel Zone photo 1" onclick="openPic(0)"><figcaption>Photo 1</figcaption><button class="viewbtn" onclick="openPic(0)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/002.jpg" alt="Coroniel Zone photo 2" onclick="openPic(1)"><figcaption>Photo 2</figcaption><button class="viewbtn" onclick="openPic(1)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/003.jpg" alt="Coroniel Zone photo 3" onclick="openPic(2)"><figcaption>Photo 3</figcaption><button class="viewbtn" onclick="openPic(2)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/004.jpg" alt="Coroniel Zone photo 4" onclick="openPic(3)"><figcaption>Photo 4</figcaption><button class="viewbtn" onclick="openPic(3)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/005.jpg" alt="Coroniel Zone photo 5" onclick="openPic(4)"><figcaption>Photo 5</figcaption><button class="viewbtn" onclick="openPic(4)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/006.jpg" alt="Coroniel Zone photo 6" onclick="openPic(5)"><figcaption>Photo 6</figcaption><button class="viewbtn" onclick="openPic(5)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/007.jpg" alt="Coroniel Zone photo 7" onclick="openPic(6)"><figcaption>Photo 7</figcaption><button class="viewbtn" onclick="openPic(6)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/008.jpg" alt="Coroniel Zone photo 8" onclick="openPic(7)"><figcaption>Photo 8</figcaption><button class="viewbtn" onclick="openPic(7)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/009.jpg" alt="Coroniel Zone photo 9" onclick="openPic(8)"><figcaption>Photo 9</figcaption><button class="viewbtn" onclick="openPic(8)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/010.jpg" alt="Coroniel Zone photo 10" onclick="openPic(9)"><figcaption>Photo 10</figcaption><button class="viewbtn" onclick="openPic(9)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/011.jpg" alt="Coroniel Zone photo 11" onclick="openPic(10)"><figcaption>Photo 11</figcaption><button class="viewbtn" onclick="openPic(10)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/012.jpg" alt="Coroniel Zone photo 12" onclick="openPic(11)"><figcaption>Photo 12</figcaption><button class="viewbtn" onclick="openPic(11)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/013.jpg" alt="Coroniel Zone photo 13" onclick="openPic(12)"><figcaption>Photo 13</figcaption><button class="viewbtn" onclick="openPic(12)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/014.jpg" alt="Coroniel Zone photo 14" onclick="openPic(13)"><figcaption>Photo 14</figcaption><button class="viewbtn" onclick="openPic(13)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/015.jpg" alt="Coroniel Zone photo 15" onclick="openPic(14)"><figcaption>Photo 15</figcaption><button class="viewbtn" onclick="openPic(14)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/016.jpg" alt="Coroniel Zone photo 16" onclick="openPic(15)"><figcaption>Photo 16</figcaption><button class="viewbtn" onclick="openPic(15)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/017.jpg" alt="Coroniel Zone photo 17" onclick="openPic(16)"><figcaption>Photo 17</figcaption><button class="viewbtn" onclick="openPic(16)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/018.jpg" alt="Coroniel Zone photo 18" onclick="openPic(17)"><figcaption>Photo 18</figcaption><button class="viewbtn" onclick="openPic(17)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/019.jpg" alt="Coroniel Zone photo 19" onclick="openPic(18)"><figcaption>Photo 19</figcaption><button class="viewbtn" onclick="openPic(18)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/020.jpg" alt="Coroniel Zone photo 20" onclick="openPic(19)"><figcaption>Photo 20</figcaption><button class="viewbtn" onclick="openPic(19)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/021.jpg" alt="Coroniel Zone photo 21" onclick="openPic(20)"><figcaption>Photo 21</figcaption><button class="viewbtn" onclick="openPic(20)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/022.jpg" alt="Coroniel Zone photo 22" onclick="openPic(21)"><figcaption>Photo 22</figcaption><button class="viewbtn" onclick="openPic(21)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/023.jpg" alt="Coroniel Zone photo 23" onclick="openPic(22)"><figcaption>Photo 23</figcaption><button class="viewbtn" onclick="openPic(22)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/024.jpg" alt="Coroniel Zone photo 24" onclick="openPic(23)"><figcaption>Photo 24</figcaption><button class="viewbtn" onclick="openPic(23)">VIEW</button></figure>
+<div class="adslot"><!-- ===== ADSTERRA BANNER AD : paste your banner code below this line ===== --><span>Advertisement</span><!-- ===== end banner ===== --></div>
+<figure><img loading="lazy" src="images/025.jpg" alt="Coroniel Zone photo 25" onclick="openPic(24)"><figcaption>Photo 25</figcaption><button class="viewbtn" onclick="openPic(24)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/026.jpg" alt="Coroniel Zone photo 26" onclick="openPic(25)"><figcaption>Photo 26</figcaption><button class="viewbtn" onclick="openPic(25)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/027.jpg" alt="Coroniel Zone photo 27" onclick="openPic(26)"><figcaption>Photo 27</figcaption><button class="viewbtn" onclick="openPic(26)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/028.jpg" alt="Coroniel Zone photo 28" onclick="openPic(27)"><figcaption>Photo 28</figcaption><button class="viewbtn" onclick="openPic(27)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/029.jpg" alt="Coroniel Zone photo 29" onclick="openPic(28)"><figcaption>Photo 29</figcaption><button class="viewbtn" onclick="openPic(28)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/030.jpg" alt="Coroniel Zone photo 30" onclick="openPic(29)"><figcaption>Photo 30</figcaption><button class="viewbtn" onclick="openPic(29)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/031.jpg" alt="Coroniel Zone photo 31" onclick="openPic(30)"><figcaption>Photo 31</figcaption><button class="viewbtn" onclick="openPic(30)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/032.jpg" alt="Coroniel Zone photo 32" onclick="openPic(31)"><figcaption>Photo 32</figcaption><button class="viewbtn" onclick="openPic(31)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/033.jpg" alt="Coroniel Zone photo 33" onclick="openPic(32)"><figcaption>Photo 33</figcaption><button class="viewbtn" onclick="openPic(32)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/034.jpg" alt="Coroniel Zone photo 34" onclick="openPic(33)"><figcaption>Photo 34</figcaption><button class="viewbtn" onclick="openPic(33)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/035.jpg" alt="Coroniel Zone photo 35" onclick="openPic(34)"><figcaption>Photo 35</figcaption><button class="viewbtn" onclick="openPic(34)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/036.jpg" alt="Coroniel Zone photo 36" onclick="openPic(35)"><figcaption>Photo 36</figcaption><button class="viewbtn" onclick="openPic(35)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/037.jpg" alt="Coroniel Zone photo 37" onclick="openPic(36)"><figcaption>Photo 37</figcaption><button class="viewbtn" onclick="openPic(36)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/038.jpg" alt="Coroniel Zone photo 38" onclick="openPic(37)"><figcaption>Photo 38</figcaption><button class="viewbtn" onclick="openPic(37)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/039.jpg" alt="Coroniel Zone photo 39" onclick="openPic(38)"><figcaption>Photo 39</figcaption><button class="viewbtn" onclick="openPic(38)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/040.jpg" alt="Coroniel Zone photo 40" onclick="openPic(39)"><figcaption>Photo 40</figcaption><button class="viewbtn" onclick="openPic(39)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/041.jpg" alt="Coroniel Zone photo 41" onclick="openPic(40)"><figcaption>Photo 41</figcaption><button class="viewbtn" onclick="openPic(40)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/042.jpg" alt="Coroniel Zone photo 42" onclick="openPic(41)"><figcaption>Photo 42</figcaption><button class="viewbtn" onclick="openPic(41)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/043.jpg" alt="Coroniel Zone photo 43" onclick="openPic(42)"><figcaption>Photo 43</figcaption><button class="viewbtn" onclick="openPic(42)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/044.jpg" alt="Coroniel Zone photo 44" onclick="openPic(43)"><figcaption>Photo 44</figcaption><button class="viewbtn" onclick="openPic(43)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/045.jpg" alt="Coroniel Zone photo 45" onclick="openPic(44)"><figcaption>Photo 45</figcaption><button class="viewbtn" onclick="openPic(44)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/046.jpg" alt="Coroniel Zone photo 46" onclick="openPic(45)"><figcaption>Photo 46</figcaption><button class="viewbtn" onclick="openPic(45)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/047.jpg" alt="Coroniel Zone photo 47" onclick="openPic(46)"><figcaption>Photo 47</figcaption><button class="viewbtn" onclick="openPic(46)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/048.jpg" alt="Coroniel Zone photo 48" onclick="openPic(47)"><figcaption>Photo 48</figcaption><button class="viewbtn" onclick="openPic(47)">VIEW</button></figure>
+<div class="adslot"><!-- ===== ADSTERRA BANNER AD : paste your banner code below this line ===== --><span>Advertisement</span><!-- ===== end banner ===== --></div>
+<figure><img loading="lazy" src="images/049.jpg" alt="Coroniel Zone photo 49" onclick="openPic(48)"><figcaption>Photo 49</figcaption><button class="viewbtn" onclick="openPic(48)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/050.jpg" alt="Coroniel Zone photo 50" onclick="openPic(49)"><figcaption>Photo 50</figcaption><button class="viewbtn" onclick="openPic(49)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/051.jpg" alt="Coroniel Zone photo 51" onclick="openPic(50)"><figcaption>Photo 51</figcaption><button class="viewbtn" onclick="openPic(50)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/052.jpg" alt="Coroniel Zone photo 52" onclick="openPic(51)"><figcaption>Photo 52</figcaption><button class="viewbtn" onclick="openPic(51)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/053.jpg" alt="Coroniel Zone photo 53" onclick="openPic(52)"><figcaption>Photo 53</figcaption><button class="viewbtn" onclick="openPic(52)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/054.jpg" alt="Coroniel Zone photo 54" onclick="openPic(53)"><figcaption>Photo 54</figcaption><button class="viewbtn" onclick="openPic(53)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/055.jpg" alt="Coroniel Zone photo 55" onclick="openPic(54)"><figcaption>Photo 55</figcaption><button class="viewbtn" onclick="openPic(54)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/056.jpg" alt="Coroniel Zone photo 56" onclick="openPic(55)"><figcaption>Photo 56</figcaption><button class="viewbtn" onclick="openPic(55)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/057.jpg" alt="Coroniel Zone photo 57" onclick="openPic(56)"><figcaption>Photo 57</figcaption><button class="viewbtn" onclick="openPic(56)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/058.jpg" alt="Coroniel Zone photo 58" onclick="openPic(57)"><figcaption>Photo 58</figcaption><button class="viewbtn" onclick="openPic(57)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/059.jpg" alt="Coroniel Zone photo 59" onclick="openPic(58)"><figcaption>Photo 59</figcaption><button class="viewbtn" onclick="openPic(58)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/060.jpg" alt="Coroniel Zone photo 60" onclick="openPic(59)"><figcaption>Photo 60</figcaption><button class="viewbtn" onclick="openPic(59)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/061.jpg" alt="Coroniel Zone photo 61" onclick="openPic(60)"><figcaption>Photo 61</figcaption><button class="viewbtn" onclick="openPic(60)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/062.jpg" alt="Coroniel Zone photo 62" onclick="openPic(61)"><figcaption>Photo 62</figcaption><button class="viewbtn" onclick="openPic(61)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/063.jpg" alt="Coroniel Zone photo 63" onclick="openPic(62)"><figcaption>Photo 63</figcaption><button class="viewbtn" onclick="openPic(62)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/064.jpg" alt="Coroniel Zone photo 64" onclick="openPic(63)"><figcaption>Photo 64</figcaption><button class="viewbtn" onclick="openPic(63)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/065.jpg" alt="Coroniel Zone photo 65" onclick="openPic(64)"><figcaption>Photo 65</figcaption><button class="viewbtn" onclick="openPic(64)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/066.jpg" alt="Coroniel Zone photo 66" onclick="openPic(65)"><figcaption>Photo 66</figcaption><button class="viewbtn" onclick="openPic(65)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/067.jpg" alt="Coroniel Zone photo 67" onclick="openPic(66)"><figcaption>Photo 67</figcaption><button class="viewbtn" onclick="openPic(66)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/068.jpg" alt="Coroniel Zone photo 68" onclick="openPic(67)"><figcaption>Photo 68</figcaption><button class="viewbtn" onclick="openPic(67)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/069.jpg" alt="Coroniel Zone photo 69" onclick="openPic(68)"><figcaption>Photo 69</figcaption><button class="viewbtn" onclick="openPic(68)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/070.jpg" alt="Coroniel Zone photo 70" onclick="openPic(69)"><figcaption>Photo 70</figcaption><button class="viewbtn" onclick="openPic(69)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/071.jpg" alt="Coroniel Zone photo 71" onclick="openPic(70)"><figcaption>Photo 71</figcaption><button class="viewbtn" onclick="openPic(70)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/072.jpg" alt="Coroniel Zone photo 72" onclick="openPic(71)"><figcaption>Photo 72</figcaption><button class="viewbtn" onclick="openPic(71)">VIEW</button></figure>
+<div class="adslot"><!-- ===== ADSTERRA BANNER AD : paste your banner code below this line ===== --><span>Advertisement</span><!-- ===== end banner ===== --></div>
+<figure><img loading="lazy" src="images/073.jpg" alt="Coroniel Zone photo 73" onclick="openPic(72)"><figcaption>Photo 73</figcaption><button class="viewbtn" onclick="openPic(72)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/074.jpg" alt="Coroniel Zone photo 74" onclick="openPic(73)"><figcaption>Photo 74</figcaption><button class="viewbtn" onclick="openPic(73)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/075.jpg" alt="Coroniel Zone photo 75" onclick="openPic(74)"><figcaption>Photo 75</figcaption><button class="viewbtn" onclick="openPic(74)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/076.jpg" alt="Coroniel Zone photo 76" onclick="openPic(75)"><figcaption>Photo 76</figcaption><button class="viewbtn" onclick="openPic(75)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/077.jpg" alt="Coroniel Zone photo 77" onclick="openPic(76)"><figcaption>Photo 77</figcaption><button class="viewbtn" onclick="openPic(76)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/078.jpg" alt="Coroniel Zone photo 78" onclick="openPic(77)"><figcaption>Photo 78</figcaption><button class="viewbtn" onclick="openPic(77)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/079.jpg" alt="Coroniel Zone photo 79" onclick="openPic(78)"><figcaption>Photo 79</figcaption><button class="viewbtn" onclick="openPic(78)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/080.jpg" alt="Coroniel Zone photo 80" onclick="openPic(79)"><figcaption>Photo 80</figcaption><button class="viewbtn" onclick="openPic(79)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/081.jpg" alt="Coroniel Zone photo 81" onclick="openPic(80)"><figcaption>Photo 81</figcaption><button class="viewbtn" onclick="openPic(80)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/082.jpg" alt="Coroniel Zone photo 82" onclick="openPic(81)"><figcaption>Photo 82</figcaption><button class="viewbtn" onclick="openPic(81)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/083.jpg" alt="Coroniel Zone photo 83" onclick="openPic(82)"><figcaption>Photo 83</figcaption><button class="viewbtn" onclick="openPic(82)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/084.jpg" alt="Coroniel Zone photo 84" onclick="openPic(83)"><figcaption>Photo 84</figcaption><button class="viewbtn" onclick="openPic(83)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/085.jpg" alt="Coroniel Zone photo 85" onclick="openPic(84)"><figcaption>Photo 85</figcaption><button class="viewbtn" onclick="openPic(84)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/086.jpg" alt="Coroniel Zone photo 86" onclick="openPic(85)"><figcaption>Photo 86</figcaption><button class="viewbtn" onclick="openPic(85)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/087.jpg" alt="Coroniel Zone photo 87" onclick="openPic(86)"><figcaption>Photo 87</figcaption><button class="viewbtn" onclick="openPic(86)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/088.jpg" alt="Coroniel Zone photo 88" onclick="openPic(87)"><figcaption>Photo 88</figcaption><button class="viewbtn" onclick="openPic(87)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/089.jpg" alt="Coroniel Zone photo 89" onclick="openPic(88)"><figcaption>Photo 89</figcaption><button class="viewbtn" onclick="openPic(88)">VIEW</button></figure>
+<figure><img loading="lazy" src="images/090.jpg" alt="Coroniel Zone photo 90" onclick="openPic(89)"><figcaption>Photo 90</figcaption><button class="viewbtn" onclick="openPic(89)">VIEW</button></figure></div>
+<div class="adslot"><!-- ===== ADSTERRA NATIVE / SOCIAL BAR AD : paste your code below this line ===== --><span>Advertisement</span><!-- ===== end native/social bar ===== --></div>
+<footer>Coroniel Zone &copy; 2026</footer></section>
 <div id="viewer"><span class="close" onclick="closePic()">&times;</span>
-<div id="count"></div>
-<img id="big" src="" alt="Full size photo"><br>
+<div id="count"></div><img id="big" src="" alt="Full size photo"><br>
 <button class="nav" onclick="step(-1)">&#8592; Prev</button>
 <button class="nav" onclick="step(1)">Next &#8594;</button><br>
-
 <!-- ===== ADSTERRA SMARTLINK BUTTON : link already added below ===== -->
 <a class="btn" href="https://auctionr.org/4/7ab8ce72e35e589a0d25de2588728d80" target="_blank" rel="noopener sponsored">CLICK HERE TO CONTINUE</a>
 <div class="small">Sponsored link</div></div>
-
 <script>
-var pics=['images/01.jpg','images/02.jpg','images/03.jpg','images/04.jpg','images/05.jpg','images/06.jpg','images/07.jpg','images/08.jpg','images/09.jpg','images/10.jpg','images/11.jpg','images/12.jpg','images/13.jpg','images/14.jpg','images/15.jpg','images/16.jpg','images/17.jpg','images/18.jpg','images/19.jpg','images/20.jpg','images/21.jpg','images/22.jpg','images/23.jpg','images/24.jpg','images/25.jpg','images/26.jpg','images/27.jpg','images/28.jpg','images/29.jpg','images/30.jpg','images/31.jpg','images/32.jpg','images/33.jpg','images/34.jpg','images/35.jpg','images/36.jpg','images/37.jpg','images/38.jpg','images/39.jpg','images/40.jpg','images/41.jpg','images/42.jpg','images/43.jpg','images/44.jpg','images/45.jpg','images/46.jpg','images/47.jpg','images/48.jpg','images/49.jpg','images/50.jpg','images/51.jpg','images/52.jpg','images/53.jpg','images/54.jpg','images/55.jpg','images/56.jpg','images/57.jpg','images/58.jpg','images/59.jpg','images/60.jpg'],cur=0;
+var pics=['images/001.jpg','images/002.jpg','images/003.jpg','images/004.jpg','images/005.jpg','images/006.jpg','images/007.jpg','images/008.jpg','images/009.jpg','images/010.jpg','images/011.jpg','images/012.jpg','images/013.jpg','images/014.jpg','images/015.jpg','images/016.jpg','images/017.jpg','images/018.jpg','images/019.jpg','images/020.jpg','images/021.jpg','images/022.jpg','images/023.jpg','images/024.jpg','images/025.jpg','images/026.jpg','images/027.jpg','images/028.jpg','images/029.jpg','images/030.jpg','images/031.jpg','images/032.jpg','images/033.jpg','images/034.jpg','images/035.jpg','images/036.jpg','images/037.jpg','images/038.jpg','images/039.jpg','images/040.jpg','images/041.jpg','images/042.jpg','images/043.jpg','images/044.jpg','images/045.jpg','images/046.jpg','images/047.jpg','images/048.jpg','images/049.jpg','images/050.jpg','images/051.jpg','images/052.jpg','images/053.jpg','images/054.jpg','images/055.jpg','images/056.jpg','images/057.jpg','images/058.jpg','images/059.jpg','images/060.jpg','images/061.jpg','images/062.jpg','images/063.jpg','images/064.jpg','images/065.jpg','images/066.jpg','images/067.jpg','images/068.jpg','images/069.jpg','images/070.jpg','images/071.jpg','images/072.jpg','images/073.jpg','images/074.jpg','images/075.jpg','images/076.jpg','images/077.jpg','images/078.jpg','images/079.jpg','images/080.jpg','images/081.jpg','images/082.jpg','images/083.jpg','images/084.jpg','images/085.jpg','images/086.jpg','images/087.jpg','images/088.jpg','images/089.jpg','images/090.jpg'],cur=0;
+function enterGallery(){document.getElementById('home').style.display='none';document.getElementById('gallery').style.display='block';window.scrollTo(0,0);}
 function openPic(i){cur=i;show();document.getElementById('viewer').style.display='block';}
 function closePic(){document.getElementById('viewer').style.display='none';}
 function step(d){cur=(cur+d+pics.length)%pics.length;show();}
-function show(){document.getElementById('big').src=pics[cur];
-document.getElementById('count').textContent='Photo '+(cur+1)+' / '+pics.length;}
+function show(){document.getElementById('big').src=pics[cur];document.getElementById('count').textContent='Photo '+(cur+1)+' / '+pics.length;}
 </script></body></html>
