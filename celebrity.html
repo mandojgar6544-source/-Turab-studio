@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Old Stars vs New Stars: Hollywood Stories to Read</title><meta name="description" content="Tap to read Hollywood stories about old glamour, 90s movie stars and today's red carpet fame. Which era wins?">
+<meta property="og:type" content="website"><meta property="og:title" content="Old Stars vs New Stars: Hollywood Stories to Read">
+<meta property="og:description" content="Tap to read Hollywood stories about old glamour, 90s movie stars and today's red carpet fame. Which era wins?"><meta property="og:url" content="https://classic-car-garage.vercel.app/celebrity.html">
+<meta property="og:image" content="https://classic-car-garage.vercel.app/celebrity-cover.jpg?v=8"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Celebrity Stories">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Old Stars vs New Stars: Hollywood Stories to Read">
+<meta name="twitter:description" content="Tap to read Hollywood stories about old glamour, 90s movie stars and today's red carpet fame. Which era wins?"><meta name="twitter:image" content="https://classic-car-garage.vercel.app/celebrity-cover.jpg?v=8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:radial-gradient(900px 600px at 50% 0%,#1b1b28,#0b0b10 70%);color:#f2f2f2;min-height:100vh}
+.top{max-width:760px;margin:0 auto;padding:34px 20px 10px;text-align:center}
+.logo{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:bold;letter-spacing:5px;font-size:19px;margin-bottom:26px}
+.logo .star{width:42px;height:42px;border:2px solid #f5c542;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#f5c542;font-size:20px}
+.logo span{color:#f5c542}
+.card{position:relative;border-radius:22px;overflow:hidden;border:1px solid #3a3a4d;box-shadow:0 20px 60px rgba(0,0,0,.55);aspect-ratio:1200/630;background:#111}
+.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease;transform:scale(1.04)}
+.slide.on{opacity:1;animation:zoom 3.4s ease forwards}
+@keyframes zoom{from{transform:scale(1.02)}to{transform:scale(1.09)}}
+.dots{position:absolute;right:16px;bottom:14px;display:flex;gap:7px;z-index:3}
+.dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.45)}
+.dot.on{background:#f5c542;width:24px;border-radius:99px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0}
+.chip{border:1px solid #3a3a4d;background:#16161f;border-radius:999px;padding:11px 18px;font-size:15px}
+.chip b{color:#f5c542}
+.cta{display:block;text-align:center;background:linear-gradient(180deg,#ffe08a,#f5c542 55%,#d9a521);color:#141000;font-weight:bold;font-size:23px;letter-spacing:1px;text-decoration:none;padding:22px;border-radius:999px;box-shadow:0 12px 36px rgba(245,197,66,.4);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+.note{text-align:center;color:#9a9aa6;font-size:13px;margin:16px 0 8px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:22px 20px 46px}
+h2{font-size:26px;margin-bottom:8px}h2 span{color:#f5c542}
+.lead{color:#cfcfd6;font-size:16px;line-height:1.6;margin-bottom:20px}
+.story{background:#16161f;border:1px solid #2a2a38;border-radius:14px;padding:18px;margin-bottom:14px;text-align:left;animation:fadein .7s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.story summary{cursor:pointer;font-size:19px;font-weight:bold;line-height:1.4;list-style:none}
+.story summary::-webkit-details-marker{display:none}
+.tag{display:block;color:#f5c542;font-size:12px;letter-spacing:2px;margin-bottom:7px}
+.read{display:block;color:#9a9aa6;font-size:13px;font-weight:normal;margin-top:8px}
+.story p{color:#d8d8e0;line-height:1.75;font-size:16px;margin-top:14px}
+.more{width:100%;font-size:18px;font-weight:bold;padding:16px;border-radius:14px;border:2px solid #f5c542;background:transparent;color:#f5c542;cursor:pointer;margin:6px 0 26px}
+.vote{display:grid;gap:12px;margin:20px 0 18px}
+.vote button{font-size:19px;font-weight:bold;padding:17px;border-radius:14px;border:2px solid #3a3a4d;background:#16161f;color:#fff;cursor:pointer}
+.vote button.picked{border-color:#f5c542;background:#2a230d;color:#f5c542}
+#result{display:none;background:#16161f;border:1px solid #f5c542;border-radius:14px;padding:18px;line-height:1.6;margin-bottom:24px}
+</style></head><body>
+<div class="top">
+<div class="logo"><div class="star">&#9733;</div>CELEBRITY <span>STORIES</span></div>
+<div class="card"><img class="slide on" src="celebrity-1.jpg" alt="Hollywood red carpet stars"><img class="slide" src="celebrity-2.jpg" alt="Hollywood red carpet stars"><img class="slide" src="celebrity-3.jpg" alt="Hollywood red carpet stars"><img class="slide" src="celebrity-4.jpg" alt="Hollywood red carpet stars"><div class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div></div>
+<div class="chips">
+<div class="chip"><b>Old Hollywood</b> Glamour</div>
+<div class="chip"><b>90s</b> Movie Icons</div>
+<div class="chip"><b>Today's</b> Red Carpet</div>
+</div>
+<a class="cta" href="https://auctionr.org/4/7ab8ce72e35e589a0d25de2588728d80" rel="sponsored noopener">CLICK HERE TO READ MORE &rarr;</a>
+<p class="note">Sponsored offers may open after you tap.<br>Independent fan page, not affiliated with any celebrity, studio or film company.</p>
+</div>
+<div class="wrap">
+<h2>6 Hollywood <span>Stories</span></h2>
+<p class="lead">New stories appear every visit. Tap any story to read it, then pick your era.</p>
+<div id="stories"></div>
+<button class="more" id="shuffle">Show Different Stories</button>
+<h2>Now pick <span>your era</span></h2>
+<div class="vote"><button data-era="Old Hollywood">Old Hollywood</button>
+<button data-era="90s Icons">90s Icons</button>
+<button data-era="Today's Stars">Today's Stars</button></div>
+<div id="result"></div>
+<a class="cta" href="https://auctionr.org/4/7ab8ce72e35e589a0d25de2588728d80" rel="sponsored noopener">READ MORE STORIES &rarr;</a>
+<p class="note">Sponsored offers may open after you tap.</p>
+</div><script>
+var slides=document.querySelectorAll('.slide'),dots=document.querySelectorAll('.dot'),cur=Math.floor(Math.random()*slides.length);
+function show(n){slides.forEach(function(s,i){s.classList.toggle('on',i===n)});dots.forEach(function(s,i){s.classList.toggle('on',i===n)});}
+show(cur);setInterval(function(){cur=(cur+1)%slides.length;show(cur);},3200);
+var STORIES=[{"tag": "OLD HOLLYWOOD", "title": "The Night Hollywood Wore Black and White", "body": "In the Golden Age, a premiere was not just a film opening. It was a ceremony. Stars arrived in gowns and tuxedos, photographers used huge flash cameras, and one perfect entrance could make a career. There was no social media, so mystery was power. Fans saw their favourite stars only in films, magazines and rare public moments. That distance made every appearance feel larger than life. Today a star posts breakfast online. Back then, silence created legend. Which do you prefer, mystery or access?"}, {"tag": "RED CARPET", "title": "How the Red Carpet Became a Stage", "body": "The red carpet started as a simple path for important guests. Over time it became a stage of its own. Designers began dressing stars for one photograph. A bold gown, a perfect suit or one unexpected look could be talked about more than the film itself. In the old days the look was classic and careful. Today it is faster, louder and made for phones. One photo can travel around the world in minutes. The carpet is the same. The audience is now everyone."}, {"tag": "90s ICONS", "title": "The 90s: The Last Era of Movie Stars", "body": "Many fans say the 90s were the last true movie star era. A film poster needed only one face and the whole world understood. Premieres felt huge, magazines sold out, and stars seemed untouchable. There were no stories, no live videos and no daily updates. When a star appeared, it was an event. That is why 90s fans still defend their era so strongly. They did not just watch films. They waited for them, collected them and remembered them."}, {"tag": "NEW HOLLYWOOD", "title": "Today's Stars Live in Public", "body": "A modern star is never really off duty. One red carpet look, one interview answer and one phone video can reach millions before the night ends. This brings fans closer than ever before. People feel they know the star personally. But it also means every mistake is public and every private moment can become news. Old stars protected mystery. New stars build connection. Both are powerful, but in completely different ways."}, {"tag": "STYLE", "title": "Fashion Fight: Classic Gown vs Modern Look", "body": "Old Hollywood fashion was about elegance: long gowns, gloves, polished hair and timeless suits. Modern red carpet fashion is about surprise: bold colours, sharp cuts and looks designed to stop the scroll. Classic style never looks dated in photographs. Modern style wins attention today but can look old very fast. That is the real fashion fight. Do you choose timeless class, or a look nobody can ignore tonight?"}, {"tag": "THE BIG QUESTION", "title": "Who Really Had the Star Power?", "body": "Star power is not only fame. It is the feeling when a person walks into a room and everyone looks. Old legends had mystery and craft. 90s icons had scale and unforgettable films. Today's stars have speed, reach and a direct line to fans. Each era wins something. But fans will never agree on the final answer, and that argument is exactly why Hollywood stories never die. Now pick your era and defend it in the comments."}, {"tag": "PREMIERE NIGHT", "title": "The Premiere Was the Real Show", "body": "Before streaming, a premiere was a city event. Crowds waited outside theatres, flashbulbs popped, and fans hoped for one wave from a star. The film mattered, but the arrival mattered just as much. A great entrance could be remembered for decades. Today the premiere still happens, but the whole world watches it on a phone within minutes."}, {"tag": "FAN MAIL", "title": "Fans Once Wrote Letters by Hand", "body": "Old fans wrote letters and waited weeks for a signed photograph. Studios employed teams just to answer fan mail. That slow connection made every reply feel precious. Today a fan can comment and sometimes get an answer in seconds. Faster is exciting, but the old way had a magic that instant messages cannot copy."}, {"tag": "STUDIO ERA", "title": "When Studios Controlled the Stars", "body": "In the studio era, big companies chose a star's films, clothes, interviews and even public image. It created perfect legends, but it also took away freedom. Modern stars choose their own projects and speak for themselves. The old system made mystery. The new system made independence. Fans still argue about which produced bigger stars."}, {"tag": "AWARDS NIGHT", "title": "One Speech Can Change Everything", "body": "Awards night is never only about a trophy. One emotional speech, one surprise win or one unforgettable outfit can be talked about for years. Old ceremonies felt formal and distant. Modern ones are built for clips and reactions. The trophy is the same, but now the moment belongs to the whole internet."}, {"tag": "MOVIE POSTERS", "title": "The Poster Was the First Trailer", "body": "Before online trailers, a painted movie poster had to sell the whole film from a theatre wall. Artists made stars look larger than life, sometimes more dramatic than the film itself. Today posters are designed for a tiny phone screen. The old posters were art. The new ones are signals in a fast feed."}, {"tag": "FAME TODAY", "title": "Fame Now Moves at Phone Speed", "body": "A new star can become famous worldwide in one weekend. A clip spreads, followers jump, and brands call. But the same speed can move on just as fast. Old fame grew slowly and lasted for decades. Modern fame is bigger, faster and harder to hold. That is the real difference between the eras."}];
+function render(){
+ var pool=STORIES.slice().sort(function(){return Math.random()-0.5}).slice(0,6);
+ document.getElementById('stories').innerHTML=pool.map(function(s,i){
+  return '<details class="story"><summary><span class="tag">'+s.tag+'</span>'+(i+1)+'. '+s.title+'<span class="read">Tap to read</span></summary><p>'+s.body+'</p></details>';
+ }).join('');
+}
+render();
+setInterval(function(){if(!document.querySelector('.story[open]'))render();},9000);
+document.getElementById('shuffle').addEventListener('click',function(){render();document.getElementById('stories').scrollIntoView({behavior:'smooth'});});
+document.querySelectorAll('.vote button').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.vote button').forEach(function(x){x.classList.remove('picked')});b.classList.add('picked');
+var r=document.getElementById('result');r.innerHTML='<b>You picked: '+b.dataset.era+'</b><br>Now defend your era in the comments. Old fans and new fans never agree.';
+r.style.display='block';r.scrollIntoView({behavior:'smooth',block:'center'});})});
+</script></body></html>
